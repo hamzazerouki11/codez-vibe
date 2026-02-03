@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie de Produits - Animations Fluides</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header avec toggle de thème -->
+        <header class="header">
+            <h1 class="title">Nos Produits Exclusifs</h1>
+            <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Galerie de produits -->
+        <section class="gallery">
+            <!-- Carte 1 -->
+            <div class="product-card" data-product="1">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop" alt="Produit 1 - Écouteurs Premium">
+                    <span class="product-badge">Premium</span>
+                </div>
+                <div class="card-content">
+                    <h2 class="product-title">Écouteurs Sans Fil Premium</h2>
+                    <p class="product-description">Qualité audio cristalline avec 30h d'autonomie. Confort optimal pour une utilisation quotidienne.</p>
+                    <div class="product-footer">
+                        <span class="product-price">199€</span>
+                        <button class="btn-add-cart" aria-label="Ajouter au panier">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 2 -->
+            <div class="product-card" data-product="2">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop" alt="Produit 2 - Montre Intelligente">
+                    <span class="product-badge">Innovation</span>
+                </div>
+                <div class="card-content">
+                    <h2 class="product-title">Montre Intelligente Elite</h2>
+                    <p class="product-description">Suivi de santé avancé, notifications en temps réel et design élégant pour tous les styles.</p>
+                    <div class="product-footer">
+                        <span class="product-price">349€</span>
+                        <button class="btn-add-cart" aria-label="Ajouter au panier">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 3 -->
+            <div class="product-card" data-product="3">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop" alt="Produit 3 - Lunettes de Soleil">
+                    <span class="product-badge">Tendance</span>
+                </div>
+                <div class="card-content">
+                    <h2 class="product-title">Lunettes de Soleil Modernes</h2>
+                    <p class="product-description">Protection UV complète avec verres polarisés. Style intemporel pour l'été et toute l'année.</p>
+                    <div class="product-footer">
+                        <span class="product-price">159€</span>
+                        <button class="btn-add-cart" aria-label="Ajouter au panier">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification panier -->
+        <div class="cart-notification" id="cartNotification">
+            ✓ Produit ajouté au panier!
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
