@@ -1,0 +1,29 @@
+{
+  "name": "codez-vibe-gallery",
+  "version": "1.0.0",
+  "description": "Galerie de produits avec animations fluides et thème clair/foncé",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "dev": "npx http-server -p 8000 -o"
+  },
+  "keywords": [
+    "gallery",
+    "product",
+    "animations",
+    "dark-theme",
+    "css3",
+    "html5",
+    "vanilla-js"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/codez-vibe"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie de Produits - Guide de Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-section {
+            margin-top: 80px;
+            padding: 40px;
+            background: var(--color-surface);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--color-shadow);
+        }
+
+        .test-section h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.75rem;
+        }
+
+        .test-section p {
+            color: var(--color-text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .test-code {
+            background: var(--color-bg);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            color: var(--color-text);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--color-text);
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .divider {
+            border-bottom: 2px solid var(--color-border);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1 class="title">Guide de Test - Galerie</h1>
+                <p style="color: var(--color-text-secondary); margin-top: 8px;">
+                    Tests et vérifications pour la galerie de produits
+                </p>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Section Tests Thème -->
+        <section class="test-section">
+            <h2>🌙 Tests du Système de Thème</h2>
+            <p>Vérifiez que le système de thème fonctionne correctement:</p>
+            
+            <ul class="checklist">
+                <li>Cliquer sur le bouton thème (🌙/☀️) en haut à droite</li>
+                <li>Vérifier que tous les éléments changent de couleur</li>
+                <li>Rafraîchir la page et vérifier que le thème persiste</li>
+                <li>Appuyer sur <code>Alt + T</code> pour basculer via clavier</li>
+                <li>Ouvrir DevTools et vérifier l'attribut <code>data-theme</code></li>
+            </ul>
+
+            <div class="test-code" style="margin-top: 20px;">
+// Vérifier le thème dans la console:
+document.documentElement.getAttribute('data-theme')
+localStorage.getItem('theme')
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Tests Animations -->
+        <section class="test-section">
+            <h2>✨ Tests des Animations</h2>
+            <p>Vérifions les animations sur les cartes de produits:</p>
+            
+            <ul class="checklist">
+                <li>À la première visite, les éléments apparaissent avec des animations fluides</li>
+                <li>Survoler les cartes - elles se soulèvent et changent d'ombre</li>
+                <li>Survoler l'image - elle s'agrandit légèrement et rotate</li>
+                <li>Les badges des cartes ont une animation de pulse</li>
+                <li>L'icône du thème rotate en douceur au clic</li>
+                <li>Regarder les cartes du bas de la page lors du scroll</li>
+            </ul>
+
+            <p style="margin-top: 20px; padding: 15px; background: var(--color-bg); border-radius: 8px; border-left: 4px solid var(--color-accent);">
+                <strong>Conseil:</strong> Ouvrez DevTools (F12) → Performance et enregistrez pour analyser les animations
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Tests Panier -->
+        <section class="test-section">
+            <h2>🛒 Tests du Système Panier</h2>
+            <p>Testez l'interaction du panier:</p>
+            
+            <ul class="checklist">
+                <li>Cliquer sur le bouton "+" d'une carte</li>
+                <li>Une notification doit s'afficher en bas à droite</li>
+                <li>Le bouton doit avoir un effet d'échelle et rotation</li>
+                <li>La notification disparaît automatiquement après 3 secondes</li>
+                <li>Appuyer sur <code>Esc</code> pour fermer la notification manuellement</li>
+                <li>Ajouter plusieurs produits et vérifier les notifications</li>
+            </ul>
+
+            <p style="margin-top: 20px; color: var(--color-text-secondary);">
+                Note: C'est une démo. Pour une vraie intégration panier, utilisez une base de données.
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Tests Responsive -->
+        <section class="test-section">
+            <h2>📱 Tests Responsive</h2>
+            <p>Testez sur différentes tailles d'écran:</p>
+            
+            <ul class="checklist">
+                <li><strong>Desktop (1920px)</strong> - 3 colonnes avec espaces</li>
+                <li><strong>Tablette (1024px)</strong> - 2 colonnes équilibrées</li>
+                <li><strong>Mobile (480px)</strong> - 1 colonne pleine largeur</li>
+                <li>Utiliser DevTools → Responsive Design Mode (Ctrl+Shift+M)</li>
+                <li>Tester en rotation portrait et paysage</li>
+                <li>Vérifier le texte reste lisible sur petit écran</li>
+                <li>Le bouton thème reste accessible</li>
+            </ul>
+
+            <div class="test-code" style="margin-top: 20px;">
+// Tailles de breakpoint dans styles.css:
+- Desktop: > 768px (par défaut)
+- Tablette: 481px - 768px
+- Mobile: < 480px
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Tests Accessibilité -->
+        <section class="test-section">
+            <h2>♿ Tests Accessibilité</h2>
+            <p>Vérifiez l'accessibilité de l'interface:</p>
+            
+            <ul class="checklist">
+                <li><strong>Clavier:</strong> Utiliser <code>Tab</code> pour naviguer</li>
+                <li><strong>Focus:</strong> Vérifier que le focus est visible sur les boutons</li>
+                <li><strong>Lecteur d'écran:</strong> Tester avec NVDA ou JAWS si disponible</li>
+                <li><strong>Contraste:</strong> Vérifier dans DevTools → Accessibility</li>
+                <li><strong>Alt text:</strong> Inspecter les images (toutes doivent avoir alt)</li>
+                <li><strong>ARIA labels:</strong> Boutons doivent avoir des descriptions</li>
+            </ul>
+
+            <div class="test-code" style="margin-top: 20px;">
+// Voir les labels ARIA:
+document.querySelector('[aria-label]').getAttribute('aria-label')
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Tests Navigateurs -->
+        <section class="test-section">
+            <h2>🌐 Compatibilité Navigateurs</h2>
+            <p>Testez sur différents navigateurs:</p>
+            
+            <ul class="checklist">
+                <li>Chrome/Chromium - Version 90+</li>
+                <li>Firefox - Version 88+</li>
+                <li>Safari - Version 14+</li>
+                <li>Edge - Version 90+</li>
+                <li>Mobile Chrome - Dernière version</li>
+                <li>Mobile Safari - iOS 14+</li>
+            </ul>
+
+            <p style="margin-top: 20px; padding: 15px; background: var(--color-bg); border-radius: 8px;">
+                <strong>Fonctionnalités testées:</strong> CSS Grid, Flexbox, CSS Custom Properties, Intersection Observer, LocalStorage
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Performance -->
+        <section class="test-section">
+            <h2>⚡ Tests Performance</h2>
+            <p>Mesurez les performances:</p>
+            
+            <ul class="checklist">
+                <li>DevTools → Lighthouse - Score minimum 90/100</li>
+                <li>Network - Taille totale < 50 KB</li>
+                <li>First Contentful Paint (FCP) < 2s</li>
+                <li>Largest Contentful Paint (LCP) < 2.5s</li>
+                <li>Cumulative Layout Shift (CLS) < 0.1</li>
+                <li>Time to Interactive < 3s</li>
+            </ul>
+
+            <div class="test-code" style="margin-top: 20px;">
+// Vérifier dans la console:
+window.performance.timing.loadEventEnd - window.performance.timing.navigationStart
+// Temps en millisecondes
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Bugs Connus -->
+        <section class="test-section">
+            <h2>🐛 Problèmes Connus & Solutions</h2>
+            
+            <p><strong>Images Unsplash ne se chargent pas:</strong></p>
+            <ul class="checklist">
+                <li>Vérifier la connexion Internet</li>
+                <li>Unsplash peut bloquer les accès fréquents - utiliser des URLs directes</li>
+                <li>Remplacer par vos propres images si nécessaire</li>
+            </ul>
+
+            <p style="margin-top: 20px;"><strong>Thème ne persiste pas:</strong></p>
+            <ul class="checklist">
+                <li>Vérifier que localStorage n'est pas désactivé</li>
+                <li>Mode navigation privée/incognito désactive localStorage</li>
+                <li>Vérifier dans DevTools → Application → Local Storage</li>
+            </ul>
+
+            <p style="margin-top: 20px;"><strong>Animations saccadées:</strong></p>
+            <ul class="checklist">
+                <li>Vérifier la charge CPU (trop de pages ouvertes?)</li>
+                <li>Les animations CSS devraient être fluides (60 FPS)</li>
+                <li>DevTools → Performance pour enregistrer les animations</li>
+            </ul>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Fichiers -->
+        <section class="test-section">
+            <h2>📂 Structure des Fichiers</h2>
+            
+            <div class="test-code">
+codez-vibe/
+├── index.html              (3 produits - version simple)
+├── index-extended.html     (6 produits - version complète)
+├── styles.css              (~500 lignes - CSS et animations)
+├── script.js               (~200 lignes - JavaScript)
+├── package.json            (Configuration npm)
+├── README.md               (Guide utilisateur)
+├── DEVELOPER.md            (Documentation développeur)
+└── test.html               (Ce fichier)
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Section Résumé -->
+        <section class="test-section">
+            <h2>✅ Résumé du Test</h2>
+            <p>Avant de considérer le projet comme terminé, vérifiez:</p>
+            
+            <ul class="checklist">
+                <li>Thème clair/foncé fonctionne parfaitement</li>
+                <li>Toutes les animations sont fluides (60 FPS)</li>
+                <li>Le panier a des interactions visuelles</li>
+                <li>Design responsive sur tous les appareils</li>
+                <li>Accessibilité au clavier fonctionnelle</li>
+                <li>Aucun message d'erreur dans la console</li>
+                <li>Performance Lighthouse > 90/100</li>
+                <li>Code commenté et maintenu</li>
+            </ul>
+
+            <p style="margin-top: 30px; padding: 20px; background: var(--color-primary); color: white; border-radius: 12px; text-align: center; font-weight: 600;">
+                🎉 Galerie prête pour la production!
+            </p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
